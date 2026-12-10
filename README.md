@@ -114,10 +114,31 @@ For a manual persistence check, create a note, stop the server with Ctrl+C, run 
 
 ## Screenshots
 
-Save screenshots in [screenshots](screenshots/). Suggested captures:
+## Screenshots
 
-1. Dashboard after sign-in, showing statistics, categories, and recent notes.
-2. Notes with an active search and category filter.
-3. Note details with an attachment and a narrow viewport.
-4. Administrator page and the regular-user access denied page.
-5. Keyboard focus on the delete confirmation and a dashboard with statistics disabled.
+### Employee Login
+![Login](screenshots/Output1.png)
+
+### Dashboard
+![Dashboard](screenshots/Output2.png)
+
+### Notes
+![Notes](screenshots/Output3.png)
+
+### Note Form
+![Note Form](screenshots/Output4.png)
+
+### Image Attachment
+![Attachment](screenshots/Output5.png)
+
+### Administrator Area
+![Admin](screenshots/Output6.png)
+
+### API Response
+![API](screenshots/Output7.png)
+
+### Health Check and Request Logs
+![Operations](screenshots/Output8.png)
+
+### Dashboard with Statistics Disabled
+![Feature Flag](screenshots/Output9.png)
