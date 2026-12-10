@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="KnowledgeBase.Tests/KnowledgeBase.Tests.csproj" />
+  <Project Path="KnowledgeBase/KnowledgeBase.csproj" />
+</Solution>

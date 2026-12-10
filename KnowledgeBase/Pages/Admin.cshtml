@@ -1,0 +1,18 @@
+@page
+@model KnowledgeBase.Pages.AdminModel
+@{
+    ViewData["Title"] = "Administration";
+}
+<div class="page-heading"><div><h1>Administration</h1><p>Review the accounts and roles configured for this workspace.</p></div></div>
+<section class="card panel" aria-labelledby="accounts-title">
+    <div class="panel-heading"><h2 id="accounts-title">Accounts</h2></div>
+    <table>
+        <thead><tr><th scope="col">Username</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr><td>@account.UserName</td><td>@account.Role</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

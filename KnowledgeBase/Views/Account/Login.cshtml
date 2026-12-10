@@ -1,0 +1,23 @@
+@model LoginInput
+@{
+    ViewData["Title"] = "Sign in";
+}
+<section class="card login">
+    <h1>Sign in</h1>
+    <p class="muted">Access your technical notes and attachments.</p>
+    <form asp-action="Login" method="post" class="stack">
+        <input asp-for="ReturnUrl" type="hidden">
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field">
+            <label asp-for="UserName">Username</label>
+            <input asp-for="UserName" autocomplete="username" maxlength="64" aria-describedby="username-error" required>
+            <span id="username-error" asp-validation-for="UserName" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="current-password" maxlength="128" aria-describedby="password-error" required>
+            <span id="password-error" asp-validation-for="Password" class="validation"></span>
+        </div>
+        <button class="button" type="submit">Sign in</button>
+    </form>
+</section>

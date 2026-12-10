@@ -1,0 +1,44 @@
+@inject Microsoft.Extensions.Options.IOptionsSnapshot<SiteOptions> Settings
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · @Settings.Value.SiteName</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a class="brand" asp-page="/Dashboard">@Settings.Value.SiteName</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            var title = ViewData["Title"] as string;
+            <nav aria-label="Main navigation">
+                <a asp-page="/Dashboard" aria-current="@(title == "Dashboard" ? "page" : null)">Dashboard</a>
+                <a asp-controller="Notes" asp-action="Index" aria-current="@(title == "Notes" ? "page" : null)">Notes</a>
+                @if (User.IsInRole("Administrator"))
+                {
+                    <a asp-page="/Admin" aria-current="@(title == "Administration" ? "page" : null)">Admin</a>
+                }
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="signout" type="submit">Sign out</button>
+                </form>
+            </nav>
+        }
+    </div>
+</header>
+<main class="shell main" id="main" tabindex="-1">
+    @if (TempData["Success"] is string success)
+    {
+        <p class="notice success" role="status">@success</p>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <p class="notice error" role="alert">@error</p>
+    }
+    @RenderBody()
+</main>
+</body>
+</html>

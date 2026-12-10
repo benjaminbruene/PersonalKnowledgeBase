@@ -1,0 +1,37 @@
+@model NoteList
+@{
+    ViewData["Title"] = "Notes";
+}
+<div class="page-heading">
+    <div><h1>Notes</h1><p>Search your notes or narrow the list by category.</p></div>
+    <a class="button" asp-action="Create">New note</a>
+</div>
+<form method="get" asp-action="Index" class="card filters" role="search" aria-label="Search notes">
+    <div class="field"><label for="query">Search notes</label><input id="query" type="search" name="query" value="@Model.Query" placeholder="Title or content"></div>
+    <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="">All categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category" selected="@(category == Model.Category)">@category</option>
+            }
+        </select>
+    </div>
+    <div class="actions"><button class="button" type="submit">Search</button><a asp-action="Index">Reset</a></div>
+</form>
+<p class="results">@Model.Notes.Count @(Model.Notes.Count == 1 ? "note" : "notes")</p>
+@if (Model.Notes.Count == 0)
+{
+    <p class="card panel">No notes match the current search.</p>
+}
+<div class="note-grid">
+    @foreach (var note in Model.Notes)
+    {
+        <article class="card note-card">
+            <div class="note-meta"><span class="chip">@note.Category</span><time datetime="@note.UpdatedUtc.ToString("O")">@note.UpdatedUtc.ToString("MMM d, yyyy")</time></div>
+            <h2><a asp-action="Details" asp-route-id="@note.Id">@note.Title</a></h2>
+            <p>@(note.Content.Length > 155 ? note.Content[..155] + "…" : note.Content)</p>
+        </article>
+    }
+</div>

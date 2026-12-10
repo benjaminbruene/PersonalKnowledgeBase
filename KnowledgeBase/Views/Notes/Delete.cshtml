@@ -1,0 +1,14 @@
+@model Note
+@{
+    ViewData["Title"] = "Delete note";
+}
+<a class="back" asp-action="Details" asp-route-id="@Model.Id">← Back to note</a>
+<section class="card panel form-panel">
+    <h1>Delete note?</h1>
+    <p><strong>@Model.Title</strong> and its attachment will be permanently deleted.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+        <input type="hidden" name="revision" value="@Model.UpdatedUtc.Ticks">
+        <button type="submit" class="button danger">Delete note</button>
+        <a asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+    </form>
+</section>

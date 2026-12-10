@@ -1,0 +1,66 @@
+@model NoteInput
+@{
+    var editing = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Edit", StringComparison.OrdinalIgnoreCase);
+    var action = editing ? "Edit" : "Create";
+    ViewData["Title"] = editing ? "Edit note" : "New note";
+    var current = ViewData["ImagePath"] as string;
+    var id = ViewContext.RouteData.Values["id"];
+}
+@if (editing)
+{
+    <a class="back" asp-action="Details" asp-route-id="@id">← Back to note</a>
+}
+else
+{
+    <a class="back" asp-action="Index">← All notes</a>
+}
+<section class="card panel form-panel">
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="@action" asp-route-id="@id" enctype="multipart/form-data" class="stack">
+        @if (editing)
+        {
+            <input asp-for="Revision" type="hidden">
+        }
+        <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+        <div class="field">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" maxlength="120" aria-describedby="title-error" required>
+            <span asp-validation-for="Title" id="title-error" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Category"></label>
+            <input asp-for="Category" maxlength="60" aria-describedby="category-error" required>
+            <span asp-validation-for="Category" id="category-error" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Content"></label>
+            <textarea asp-for="Content" rows="9" maxlength="10000" aria-describedby="content-error" required></textarea>
+            <span asp-validation-for="Content" id="content-error" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Image"></label>
+            <input asp-for="Image" type="file" accept=".jpg,.jpeg,.png" aria-describedby="image-help image-error">
+            <span id="image-help" class="muted">Optional. JPG, JPEG, or PNG under 2 MB. Anyone with the image URL can access it.</span>
+            <span asp-validation-for="Image" id="image-error" class="validation"></span>
+        </div>
+        @if (current is not null)
+        {
+            <div class="current-image">
+                <img src="@current" alt="Current attachment for @Model.Title">
+                <label class="checkbox"><input asp-for="RemoveImage"> Remove current image</label>
+                <span class="muted">Choosing a new file replaces the current image.</span>
+            </div>
+        }
+        <div class="actions">
+            <button class="button" type="submit">Save note</button>
+            @if (editing)
+            {
+                <a asp-action="Details" asp-route-id="@id">Cancel</a>
+            }
+            else
+            {
+                <a asp-action="Index">Cancel</a>
+            }
+        </div>
+    </form>
+</section>

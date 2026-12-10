@@ -1,0 +1,17 @@
+@model Note
+@{
+    ViewData["Title"] = Model.Title;
+}
+<a class="back" asp-action="Index">← All notes</a>
+<article class="card panel detail">
+    <div class="page-heading">
+        <div><span class="chip">@Model.Category</span><h1>@Model.Title</h1></div>
+        <div class="actions"><a class="button secondary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a><a class="danger-link" asp-action="Delete" asp-route-id="@Model.Id">Delete</a></div>
+    </div>
+    <p class="muted">Created <time datetime="@Model.CreatedUtc.ToString("O")">@Model.CreatedUtc.ToString("MMM d, yyyy")</time> · Updated <time datetime="@Model.UpdatedUtc.ToString("O")">@Model.UpdatedUtc.ToString("MMM d, yyyy")</time></p>
+    <div class="note-content">@Model.Content</div>
+    @if (Model.ImagePath is not null)
+    {
+        <figure><img src="@Model.ImagePath" alt="Image attached to @Model.Title"></figure>
+    }
+</article>
